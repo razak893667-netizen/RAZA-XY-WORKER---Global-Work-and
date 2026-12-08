@@ -1,6 +1,216 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RAZA XY WORKER - Global jobs, workers and employers platform.">
+<title>RAZA XY WORKER | Global Jobs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#142b49}
+header{background:#082d57;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{background:linear-gradient(135deg,#073b70,#0877d1);color:white;text-align:center;padding:65px 18px}
+.hero h1{font-size:35px;margin:10px}
+.hero p{font-size:17px;line-height:1.6}
+button{border:0;padding:13px 20px;border-radius:8px;background:#0877d1;color:white;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{opacity:.85}
+.hero button{background:#fff;color:#073b70}
+.container{max-width:1050px;margin:auto;padding:20px}
+.section{background:white;padding:25px;margin:20px 0;border-radius:14px;box-shadow:0 3px 15px #0000000c}
+h2{color:#073b70}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{padding:22px;border:1px solid #e1e8f0;border-radius:12px;background:#fff}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ccd6e2;border-radius:7px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.job{border:1px solid #dce5ef;padding:17px;margin:12px 0;border-radius:10px}
+.job h3{margin:4px 0;color:#073b70}
+.small{color:#60738a;font-size:13px}
+.notice{background:#fff4d8;padding:15px;border-radius:9px;line-height:1.6}
+footer{background:#082d57;color:white;text-align:center;padding:25px;line-height:1.8}
+#message{font-weight:bold;color:#0877d1}
+@media(max-width:600px){header{justify-content:center;text-align:center}.hero h1{font-size:28px}nav{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌍 RAZA XY WORKER</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#jobs">Find Jobs</a>
+<a href="#post">Post Job</a>
+<a href="#join">Join Us</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Find Jobs. Hire Workers.<br>Build Your Future.</h1>
+<p>Connecting workers and employers from every corner of the world.</p>
+<button onclick="location.href='#jobs'">Find a Job</button>
+<button onclick="location.href='#post'">Post a Job</button>
+</div>
+
+<main class="container">
+
+<section class="section">
+<h2>Welcome to RAZA XY WORKER</h2>
+<p>A global platform to discover work opportunities, connect with employers and find talented workers worldwide.</p>
+<div class="notice">🎉 <b>Free Launch Offer – 2 Months!</b><br>Join our platform during the free launch period.</div>
+</section>
+
+<section class="section" id="join">
+<h2>Join Our Global Community</h2>
+<div class="cards">
+<div class="card">
+<h3>👷 For Workers</h3>
+<p>Discover opportunities and connect with employers.</p>
+<button onclick="document.getElementById('workerForm').scrollIntoView()">Join as Worker</button>
+</div>
+<div class="card">
+<h3>🏢 For Employers</h3>
+<p>Find workers and share your job opportunities.</p>
+<button onclick="document.getElementById('post').scrollIntoView()">Join as Employer</button>
+</div>
+</div>
+<div id="workerForm" style="margin-top:20px">
+<h3>Worker Interest Form</h3>
+<form id="worker">
+<label>Full Name</label>
+<input name="name" required placeholder="Your full name">
+<label>Email</label>
+<input name="email" type="email" required placeholder="Your email">
+<label>Country</label>
+<input name="country" required placeholder="Your country">
+<label>Skills</label>
+<input name="skills" required placeholder="Your skills or profession">
+<button type="submit">Save Worker Details</button>
+</form>
+</div>
+</section>
+
+<section class="section" id="jobs">
+<h2>🔎 Find Jobs Worldwide</h2>
+<input id="searchTitle" placeholder="Search job title or skill">
+<input id="searchCountry" placeholder="Search country or city">
+<button onclick="searchJobs()">Search Jobs</button>
+<button onclick="showJobs()">Show All Jobs</button>
+<div id="jobResults">
+<p class="small">No jobs posted yet. Check again soon!</p>
+</div>
+</section>
+
+<section class="section" id="post">
+<h2>📢 Post a Work Opportunity</h2>
+<form id="jobForm">
+<label>Employer or Company Name</label>
+<input name="company" required placeholder="Company name">
+<label>Job Title</label>
+<input name="title" required placeholder="Example: Electrician">
+<label>Country or City</label>
+<input name="country" required placeholder="Location">
+<label>Job Description</label>
+<textarea name="description" required placeholder="Describe the work"></textarea>
+<label>Contact Email</label>
+<input name="email" type="email" required placeholder="Employer email">
+<label>Job Type</label>
+<select name="type">
+<option>Full Time</option>
+<option>Part Time</option>
+<option>Remote</option>
+<option>Contract</option>
+</select>
+<button type="submit">Publish Job</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="section">
+<h2>🌍 Our Mission</h2>
+<p>Our mission is to connect workers, job seekers and employers worldwide through one accessible platform.</p>
+<p>We believe everyone deserves an opportunity to work and grow.</p>
+</section>
+
+</main>
+
+<footer>
+<h2 style="color:white">RAZA XY WORKER</h2>
+<p>Global Work & Employment Platform</p>
+<p>Free Launch Offer – 2 Months</p>
+<p>© 2026 RAZA XY WORKER. All Rights Reserved.</p>
+</footer>
+
+<script>
+const storageKey = "razaxy_jobs";
+function getJobs(){
+try{return JSON.parse(localStorage.getItem(storageKey)||"[]")}
+catch(e){return []}
+}
+function showJobs(list=getJobs()){
+const area=document.getElementById("jobResults");
+if(!list.length){
+area.innerHTML="<p>No matching jobs found yet.</p>";
+return;
+}
+area.innerHTML="";
+list.forEach(job=>{
+const card=document.createElement("div");
+card.className="job";
+const title=document.createElement("h3");
+title.textContent=job.title;
+const company=document.createElement("p");
+company.textContent=job.company+" • "+job.country;
+const desc=document.createElement("p");
+desc.textContent=job.description;
+const type=document.createElement("p");
+type.className="small";
+type.textContent=job.type;
+const email=document.createElement("a");
+email.href="mailto:"+job.email;
+email.textContent="Contact Employer";
+card.append(title,company,desc,type,email);
+area.appendChild(card);
+});
+}
+function searchJobs(){
+const title=document.getElementById("searchTitle").value.toLowerCase();
+const country=document.getElementById("searchCountry").value.toLowerCase();
+const filtered=getJobs().filter(j=>
+j.title.toLowerCase().includes(title)&&
+j.country.toLowerCase().includes(country)
+);
+showJobs(filtered);
+}
+document.getElementById("jobForm").addEventListener("submit",function(e){
+e.preventDefault();
+const data=Object.fromEntries(new FormData(this).entries());
+const jobs=getJobs();
+jobs.unshift(data);
+localStorage.setItem(storageKey,JSON.stringify(jobs));
+document.getElementById("message").textContent="Job saved in this browser!";
+this.reset();
+showJobs();
+location.hash="jobs";
+});
+document.getElementById("worker").addEventListener("submit",function(e){
+e.preventDefault();
+const data=Object.fromEntries(new FormData(this).entries());
+let workers=[];
+try{workers=JSON.parse(localStorage.getItem("razaxy_workers")||"[]")}catch(e){}
+workers.push(data);
+localStorage.setItem("razaxy_workers",JSON.stringify(workers));
+alert("Worker details saved in this browser!");
+this.reset();
+});
+showJobs();
+</script>
+</body>
+</html>
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
