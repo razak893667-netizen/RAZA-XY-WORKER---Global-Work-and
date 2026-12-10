@@ -1,1 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RAZA XY WORKER - Global jobs, workers and employers platform.">
+<title>RAZA XY WORKER | Global Work</title>
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--text:#17233c;--muted:#68758b;--primary:#155eef;--border:#e3e9f2}
+.dark{--bg:#101827;--card:#1c293c;--text:#f4f7ff;--muted:#aab6ca;--border:#34435a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:.2s}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.logo{font-size:21px;font-weight:900;color:var(--primary)}.logo span{color:var(--text)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--text);font-size:13px;font-weight:bold}
+button,.btn{background:var(--primary);color:white;border:0;border-radius:9px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button:hover,.btn:hover{opacity:.85}.outline{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.container{width:90%;max-width:1150px;margin:auto}
+.hero{padding:65px 20px;text-align:center;background:linear-gradient(130deg,#102b57,#155eef);color:white}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.2}.hero p{margin:15px auto 25px;max-width:650px;color:#e2eaff}
+.search{background:white;max-width:750px;margin:auto;padding:10px;border-radius:12px;display:flex;gap:8px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:10px;color:#17233c}
+section{padding:45px 0}.section-title{text-align:center;margin-bottom:25px}.section-title h2{font-size:27px}
+.section-title p,.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-25px;position:relative}
+.stat,.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.stat{text-align:center}.stat strong{display:block;color:var(--primary);font-size:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.job-card h3{margin:8px 0}.job-card p{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;padding:5px 9px;background:#eaf1ff;color:#155eef;border-radius:20px;font-size:11px;margin:5px 3px 8px 0}
+.dark .tag{background:#253c63;color:#b9d1ff}
+.job-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.job-actions button{font-size:12px;padding:9px 12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:var(--card);padding:22px;border:1px solid var(--border);border-radius:13px}
+.feature h3{margin:8px 0}
+.form-card{max-width:600px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:25px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+label{font-size:13px;font-weight:bold}textarea{min-height:90px;resize:vertical}
+.full{width:100%}.hidden{display:none!important}
+footer{background:#102b57;color:white;text-align:center;padding:35px 15px}
+footer p{color:#c6d6f3;font-size:13px;margin:7px}
+.notice{padding:12px;border-radius:9px;background:#eaf1ff;color:#155eef;margin:12px 0;font-size:13px}
+.dark .notice{background:#253c63;color:#c9dcff}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102b57;color:white;padding:12px 20px;border-radius:10px;display:none;z-index:30;max-width:90%;text-align:center}
+@media(max-width:750px){.grid,.features{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}nav{order:3;width:100%;justify-content:center}}
+@media(max-width:480px){.grid,.features{grid-template-columns:1fr}.search{flex-direction:column}.hero{padding:45px 15px}header{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RAZA <span>XY WORKER</span></div>
+<nav><a href="#home">Home</a><a href="#jobs">Find Jobs</a><a href="#features">Features</a><a href="#dashboard">Dashboard</a></nav>
+<div><button class="outline" onclick="toggleTheme()">☾</button> <button onclick="showSection('account')">Join Now</button></div>
+</header>
+<div id="home" class="hero">
+<h1>Find Work. Hire Talent.<br>Build Your Future.</h1>
+<p>A global platform connecting workers and employers across countries. Your work, your opportunities, your future.</p>
+<div class="search"><input id="searchInput" placeholder="Job title, skill or keyword"><input id="countryInput" placeholder="Country"><button onclick="searchJobs()">Search Jobs</button></div>
+<p style="margin-top:17px">🌍 One World • Unlimited Opportunities</p>
+</div>
+<div class="container"><div class="stats">
+<div class="stat"><strong>🌍 Global</strong>Worldwide vision</div><div class="stat"><strong>24/7</strong>Access Anytime</div><div class="stat"><strong>100%</strong>Opportunity Focus</div><div class="stat"><strong>All Skills</strong>Every Profession</div>
+</div></div>
+<section id="jobs" class="container"><div class="section-title"><h2>Latest Job Opportunities</h2><p>Explore opportunities and apply for work.</p></div><div id="jobList" class="grid"></div></section>
+<section id="features" class="container"><div class="section-title"><h2>Platform Features</h2><p>Everything in one global work platform.</p></div>
+<div class="features">
+<div class="feature"><h2>👷</h2><h3>Worker Profiles</h3><p class="muted">Create your profile, add skills and work experience.</p></div>
+<div class="feature"><h2>🏢</h2><h3>Employer Accounts</h3><p class="muted">Employers can create profiles and find talent.</p></div>
+<div class="feature"><h2>📢</h2><h3>Post Jobs</h3><p class="muted">Publish job opportunities with salary and location.</p></div>
+<div class="feature"><h2>🔎</h2><h3>Smart Search</h3><p class="muted">Search jobs by title, skill and country.</p></div>
+<div class="feature"><h2>❤️</h2><h3>Saved Jobs</h3><p class="muted">Save interesting opportunities for later.</p></div>
+<div class="feature"><h2>📊</h2><h3>Dashboard</h3><p class="muted">View your applications and posted jobs.</p></div>
+<div class="feature"><h2>🌐</h2><h3>Worldwide Access</h3><p class="muted">Designed for workers and employers in different countries.</p></div>
+<div class="feature"><h2>🛡️</h2><h3>Safety First</h3><p class="muted">Report suspicious jobs and protect your information.</p></div>
+<div class="feature"><h2>📱</h2><h3>Mobile Friendly</h3><p class="muted">Use the platform on phones, tablets and computers.</p></div>
+</div></section>
+<section id="account" class="container"><div class="section-title"><h2>Create Your Account</h2><p>Join RAZA XY WORKER.</p></div>
+<div class="form-card"><form id="registerForm">
+<label>Full Name</label><input id="name" required placeholder="Enter your full name">
+<label>Email Address</label><input id="email" type="email" required placeholder="Enter your email">
+<label>Country</label><input id="userCountry" required placeholder="Your country">
+<label>Account Type</label><select id="role"><option value="Worker">Worker</option><option value="Employer">Employer</option></select>
+<label>Your Skills / Profession</label><input id="skills" placeholder="e.g. Driver, Electrician, Designer">
+<button class="full" type="submit">Create Demo Profile</button></form>
+<div class="notice">Demo registration only. Secure online accounts will require a backend service.</div></div></section>
+<section id="post" class="container"><div class="section-title"><h2>Post a Job</h2><p>For employers looking for talent.</p></div>
+<div class="form-card"><form id="jobForm">
+<label>Job Title</label><input id="jobTitle" required placeholder="e.g. Electrician">
+<label>Company Name</label><input id="company" required placeholder="Company name">
+<label>Country / Location</label><input id="location" required placeholder="Country or city">
+<label>Salary / Payment</label><input id="salary" placeholder="e.g. $1000 per month">
+<label>Job Type</label><select id="jobType"><option>Full Time</option><option>Part Time</option><option>Remote</option><option>Contract</option><option>Temporary</option></select>
+<label>Job Description</label><textarea id="description" required placeholder="Describe the job and requirements"></textarea>
+<button class="full" type="submit">Publish Demo Job</button></form>
+<div class="notice">Demo jobs are saved only in this browser.</div></div></section>
+<section id="dashboard" class="container"><div class="section-title"><h2>My Dashboard</h2><p>Your activity on this device.</p></div>
+<div class="grid">
+<div class="card"><h3>👤 My Profile</h3><div id="profileInfo" class="muted">No profile created yet.</div></div>
+<div class="card"><h3>📩 My Applications</h3><div id="applicationInfo" class="muted">No applications yet.</div></div>
+<div class="card"><h3>📢 My Job Posts</h3><div id="postedInfo" class="muted">No jobs posted yet.</div></div>
+<div class="card"><h3>❤️ Saved Jobs</h3><div id="savedInfo" class="muted">No saved jobs yet.</div></div>
+</div></section>
+<section class="container"><div class="section-title"><h2>Our Mission</h2></div>
+<div class="card" style="text-align:center"><h2>Work Without Borders.</h2><p class="muted">RAZA XY WORKER aims to connect workers, employers and opportunities worldwide. We believe every skill deserves an opportunity and every employer deserves access to talent.</p><h3 style="margin-top:15px;color:var(--primary)">Founded by RAZA KHAN</h3><p class="muted">Founder &amp; Owner – RAZA XY WORKER</p></div></section>
+<footer><h2>RAZA XY WORKER</h2><p>Global Work • Global Talent • Global Opportunities</p><p>© 2026 RAZA XY WORKER. All Rights Reserved.</p><p>Independent global work platform.</p></footer>
+<div id="message"></div>
+<script>
+const $=id=>document.getElementById(id);
+function getData(key,fallback=[]){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
+function saveData(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function notify(message){const box=$("message");box.textContent=message;box.style.display="block";setTimeout(()=>box.style.display="none",2600)}
+function showSection(id){$(id).scrollIntoView({behavior:"smooth"})}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("rxyTheme",document.body.classList.contains("dark")?"dark":"light")}
+if(localStorage.getItem("rxyTheme")==="dark")document.body.classList.add("dark");
+const demoJobs=[
+{id:1,title:"Construction Worker",company:"Global Build",location:"Dubai, UAE",salary:"Salary on application",type:"Full Time",description:"Construction and site work opportunity."},
+{id:2,title:"Electrician",company:"Bright Energy",location:"Canada",salary:"Salary on application",type:"Full Time",description:"Electrical installation and maintenance."},
+{id:3,title:"Delivery Driver",company:"Fast Logistics",location:"United Kingdom",salary:"Salary on application",type:"Part Time",description:"Delivery and transportation services."},
+{id:4,title:"Web Designer",company:"Creative World",location:"Remote",salary:"Negotiable",type:"Remote",description:"Website design and creative digital work."},
+{id:5,title:"Hotel Staff",company:"Global Hospitality",location:"Qatar",salary:"Salary on application",type:"Full Time",description:"Hospitality and customer service roles."},
+{id:6,title:"Farm Worker",company:"Green Fields",location:"Australia",salary:"Salary on application",type:"Contract",description:"Agricultural and farm work."}];
+function allJobs(){return [...demoJobs,...getData("rxyJobs")]}
+function renderJobs(list=allJobs()){
+const box=$("jobList");box.innerHTML="";
+if(!list.length){box.innerHTML='<div class="empty">No matching jobs found.</div>';return}
+list.forEach(job=>{
+const card=document.createElement("div");card.className="card job-card";
+const title=document.createElement("h3");title.textContent=job.title;
+const company=document.createElement("p");company.textContent="🏢 "+job.company;
+const location=document.createElement("p");location.textContent="📍 "+job.location;
+const salary=document.createElement("p");salary.textContent="💰 "+job.salary;
+const desc=document.createElement("p");desc.textContent=job.description;
+const tag=document.createElement("span");tag.className="tag";tag.textContent=job.type;
+const actions=document.createElement("div");actions.className="job-actions";
+const apply=document.createElement("button");apply.textContent="Apply Now";apply.onclick=()=>applyJob(job.id);
+const save=document.createElement("button");save.className="outline";save.textContent="♡ Save";save.onclick=()=>saveJob(job.id);
+actions.append(apply,save);card.append(title,company,location,salary,tag,desc,actions);box.appendChild(card);
+})}
+function searchJobs(){
+const q=$("searchInput").value.toLowerCase().trim(),c=$("countryInput").value.toLowerCase().trim();
+const results=allJobs().filter(j=>(j.title+" "+j.description+" "+j.company).toLowerCase().includes(q)&&j.location.toLowerCase().includes(c));
+renderJobs(results);showSection("jobs")}
+function applyJob(id){const apps=getData("rxyApplications");if(apps.includes(id)){notify("You have already applied for this demo job.");return}apps.push(id);saveData("rxyApplications",apps);notify("Demo application saved!");updateDashboard()}
+function saveJob(id){const saved=getData("rxySaved");if(saved.includes(id)){notify("This job is already saved.");return}saved.push(id);saveData("rxySaved",saved);notify("Job saved successfully!");updateDashboard()}
+$("registerForm").addEventListener("submit",e=>{
+e.preventDefault();const profile={name:$("name").value,email:$("email").value,country:$("userCountry").value,role:$("role").value,skills:$("skills").value};
+saveData("rxyProfile",profile);notify("Demo profile created successfully!");updateDashboard();e.target.reset()});
+$("jobForm").addEventListener("submit",e=>{
+e.preventDefault();const jobs=getData("rxyJobs");jobs.unshift({id:Date.now(),title:$("jobTitle").value,company:$("company").value,location:$("location").value,salary:$("salary").value||"Negotiable",type:$("jobType").value,description:$("description").value});
+saveData("rxyJobs",jobs);renderJobs();updateDashboard();notify("Demo job published!");e.target.reset();showSection("jobs")});
+function updateDashboard(){
+const profile=getData("rxyProfile",null);
+$("profileInfo").textContent=profile?profile.name+" • "+profile.role+" • "+profile.country:"No profile created yet.";
+$("applicationInfo").textContent=getData("rxyApplications").length+" demo applications";
+$("postedInfo").textContent=getData("rxyJobs").length+" demo jobs posted";
+$("savedInfo").textContent=getData("rxySaved").length+" saved jobs"}
+renderJobs();updateDashboard();
+</script>
+</body>
+                             </html>
+
 
